@@ -211,6 +211,13 @@ def css() -> None:
         .hc-bio [data-testid="stCaptionContainer"] {
             text-align: center;
         }
+        .hc-desc {
+            color: var(--rk-muted);
+            font-size: 14px;
+            line-height: 1.4;
+            text-align: center;
+            margin: -2px 0 18px;
+        }
         .hc-link {
             display: block;
             text-decoration: none;
@@ -763,7 +770,7 @@ def render_public_bio() -> None:
     for link in links:
         href = f"?go={urllib.parse.quote(link['slug'])}&src={urllib.parse.quote(source)}"
         st.link_button(link["name"], href, use_container_width=True)
-        st.caption(link["description"])
+        st.markdown(f'<p class="hc-desc">{html.escape(link["description"])}</p>', unsafe_allow_html=True)
     st.markdown('<div class="hc-foot">Curated by Hideout City</div>', unsafe_allow_html=True)
 
 
