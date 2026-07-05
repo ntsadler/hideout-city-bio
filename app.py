@@ -206,6 +206,10 @@ def css() -> None:
             font-size: 16px;
             line-height: 1.45;
             margin-bottom: 24px;
+            text-align: center;
+        }
+        .hc-bio [data-testid="stCaptionContainer"] {
+            text-align: center;
         }
         .hc-link {
             display: block;
