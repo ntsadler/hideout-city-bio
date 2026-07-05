@@ -148,6 +148,11 @@ def css() -> None:
             color: white !important;
             font-weight: 800;
         }
+        .stLinkButton a div,
+        .stLinkButton a p,
+        .stLinkButton a span {
+            color: white !important;
+        }
         .stDownloadButton > button {
             border-radius: 8px;
             border: 1px solid var(--rk-line);
