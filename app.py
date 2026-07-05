@@ -5,6 +5,7 @@ import html
 import io
 import os
 import urllib.parse
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
@@ -46,6 +47,10 @@ from radioking_core import (
 )
 
 
+APP_DIR = Path(__file__).resolve().parent
+HIDEOUT_LOGO_PATH = APP_DIR / "assets" / "hideout_city_logo.jpg"
+
+
 st.set_page_config(
     page_title="RADIOKING",
     page_icon="RK",
@@ -59,10 +64,12 @@ def css() -> None:
         """
         <style>
         :root {
-            --rk-bg: #f7f5ef;
-            --rk-ink: #171614;
-            --rk-muted: #6b655d;
-            --rk-line: #d9d1c5;
+            --rk-bg: #07061a;
+            --rk-ink: #f7f3ff;
+            --rk-muted: #c9bce6;
+            --rk-line: rgba(77, 235, 255, 0.38);
+            --hc-cyan: #23e7ff;
+            --hc-pink: #ff5bc8;
             --rk-red: #c93b33;
             --rk-green: #2f7d56;
             --rk-blue: #315f8f;
@@ -136,17 +143,18 @@ def css() -> None:
         div[data-testid="stDataFrame"] { border: 1px solid var(--rk-line); border-radius: 8px; }
         .stButton > button {
             border-radius: 8px;
-            border: 1px solid #171614;
-            background: #171614;
+            border: 1px solid var(--hc-cyan);
+            background: #111025;
             color: white;
             font-weight: 700;
         }
         .stLinkButton a {
             border-radius: 8px;
-            border: 1px solid #171614;
-            background: #171614;
+            border: 1px solid var(--hc-cyan);
+            background: linear-gradient(90deg, rgba(35, 231, 255, 0.18), rgba(255, 91, 200, 0.18));
             color: white !important;
             font-weight: 800;
+            box-shadow: 0 0 18px rgba(35, 231, 255, 0.16), inset 0 0 18px rgba(255, 91, 200, 0.08);
         }
         .stLinkButton a div,
         .stLinkButton a p,
@@ -178,6 +186,20 @@ def css() -> None:
             font-weight: 900;
             line-height: 1;
             margin-bottom: 10px;
+            text-align: center;
+            color: var(--rk-ink);
+            text-shadow: 0 0 18px rgba(35, 231, 255, 0.45);
+        }
+        .hc-logo {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto 18px;
+        }
+        .hc-logo img {
+            width: min(340px, 86vw);
+            border-radius: 8px;
+            display: block;
+            box-shadow: 0 0 28px rgba(35, 231, 255, 0.18), 0 0 34px rgba(255, 91, 200, 0.12);
         }
         .hc-copy {
             color: var(--rk-muted);
@@ -722,6 +744,10 @@ def render_public_bio() -> None:
     source = query_value("src") or "instagram"
     css()
     links = bio_links(source=source)
+    if HIDEOUT_LOGO_PATH.exists():
+        st.markdown('<div class="hc-logo">', unsafe_allow_html=True)
+        st.image(str(HIDEOUT_LOGO_PATH), width=340)
+        st.markdown("</div>", unsafe_allow_html=True)
     st.markdown(
         """
         <div class="hc-brand">Hideout City</div>
