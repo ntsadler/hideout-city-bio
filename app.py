@@ -745,16 +745,13 @@ def render_public_bio() -> None:
     css()
     links = bio_links(source=source)
     if HIDEOUT_LOGO_PATH.exists():
-        st.markdown('<div class="hc-logo">', unsafe_allow_html=True)
-        st.image(str(HIDEOUT_LOGO_PATH), width=340)
-        st.markdown("</div>", unsafe_allow_html=True)
+        left, middle, right = st.columns([1, 2, 1])
+        with middle:
+            st.image(str(HIDEOUT_LOGO_PATH), use_container_width=True)
     st.markdown(
         """
-        <div class="hc-brand">Hideout City</div>
         <p class="hc-copy">
-            Indie is not just an aesthetic. It is a mindset: curious, restless,
-            left of center. Playlists for indie dance, nu disco, dream pop,
-            late-night R&B, dark synth, and indie-folk roadtrips. Updated weekly.
+            Your home for all things indie and alternative.
         </p>
         """,
         unsafe_allow_html=True,
