@@ -717,22 +717,16 @@ def render_public_bio() -> None:
     for link in links:
         href = f"?go={urllib.parse.quote(link['slug'])}&src={urllib.parse.quote(source)}"
         image = artwork_data_uri(int(link["playlist_id"]))
-        image_html = (
-            f'<img src="{image}" alt="" style="width:52px;height:52px;object-fit:cover;border-radius:6px;float:right;margin-left:12px;">'
-            if image
-            else ""
-        )
-        st.markdown(
-            f"""
-            <a class="hc-link" href="{href}">
-                {image_html}
-                <div class="hc-link-title">{html.escape(link["name"])}</div>
-                <div class="hc-link-desc">{html.escape(link["description"])}</div>
-                <div style="clear:both"></div>
-            </a>
-            """,
-            unsafe_allow_html=True,
-        )
+        if image:
+            left, right = st.columns([1, 5], vertical_alignment="center")
+            with left:
+                st.image(image, width=56)
+            with right:
+                st.link_button(link["name"], href, use_container_width=True)
+                st.caption(link["description"])
+        else:
+            st.link_button(link["name"], href, use_container_width=True)
+            st.caption(link["description"])
     st.markdown('<div class="hc-foot">Curated by Hideout City</div></div>', unsafe_allow_html=True)
 
 
