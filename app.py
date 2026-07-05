@@ -141,6 +141,13 @@ def css() -> None:
             color: white;
             font-weight: 700;
         }
+        .stLinkButton a {
+            border-radius: 8px;
+            border: 1px solid #171614;
+            background: #171614;
+            color: white !important;
+            font-weight: 800;
+        }
         .stDownloadButton > button {
             border-radius: 8px;
             border: 1px solid var(--rk-line);
@@ -710,30 +717,22 @@ def render_public_bio() -> None:
     source = query_value("src") or "instagram"
     css()
     links = bio_links(source=source)
-    link_cards = []
-    for link in links:
-        href = f"?go={urllib.parse.quote(link['slug'])}&src={urllib.parse.quote(source)}"
-        link_cards.append(
-            f"""
-            <a class="hc-link" href="{html.escape(href, quote=True)}">
-                <div class="hc-link-title">{html.escape(link["name"])}</div>
-                <div class="hc-link-desc">{html.escape(link["description"])}</div>
-            </a>
-            """
-        )
     st.markdown(
-        f"""
+        """
         <div class="hc-brand">Hideout City</div>
         <p class="hc-copy">
             Indie is not just an aesthetic. It is a mindset: curious, restless,
             left of center. Playlists for indie dance, nu disco, dream pop,
             late-night R&B, dark synth, and indie-folk roadtrips. Updated weekly.
         </p>
-        {''.join(link_cards)}
-        <div class="hc-foot">Curated by Hideout City</div>
         """,
         unsafe_allow_html=True,
     )
+    for link in links:
+        href = f"?go={urllib.parse.quote(link['slug'])}&src={urllib.parse.quote(source)}"
+        st.link_button(link["name"], href, use_container_width=True)
+        st.caption(link["description"])
+    st.markdown('<div class="hc-foot">Curated by Hideout City</div>', unsafe_allow_html=True)
 
 
 def render_bio_links_admin() -> None:
