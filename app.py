@@ -147,11 +147,19 @@ def css() -> None:
             background: #fffdf8;
             color: var(--rk-ink);
         }
+        [data-testid="stAppViewContainer"],
+        [data-testid="stVerticalBlock"],
+        .main,
+        p,
+        div {
+            color: var(--rk-ink);
+        }
         .hc-bio {
             min-height: 100vh;
             max-width: 680px;
             margin: 0 auto;
             padding: 36px 18px 48px;
+            color: var(--rk-ink);
         }
         .hc-brand {
             font-size: 38px;
@@ -702,32 +710,30 @@ def render_public_bio() -> None:
     source = query_value("src") or "instagram"
     css()
     links = bio_links(source=source)
-    st.markdown('<div class="hc-bio">', unsafe_allow_html=True)
+    link_cards = []
+    for link in links:
+        href = f"?go={urllib.parse.quote(link['slug'])}&src={urllib.parse.quote(source)}"
+        link_cards.append(
+            f"""
+            <a class="hc-link" href="{html.escape(href, quote=True)}">
+                <div class="hc-link-title">{html.escape(link["name"])}</div>
+                <div class="hc-link-desc">{html.escape(link["description"])}</div>
+            </a>
+            """
+        )
     st.markdown(
-        """
+        f"""
         <div class="hc-brand">Hideout City</div>
         <p class="hc-copy">
             Indie is not just an aesthetic. It is a mindset: curious, restless,
             left of center. Playlists for indie dance, nu disco, dream pop,
             late-night R&B, dark synth, and indie-folk roadtrips. Updated weekly.
         </p>
+        {''.join(link_cards)}
+        <div class="hc-foot">Curated by Hideout City</div>
         """,
         unsafe_allow_html=True,
     )
-    for link in links:
-        href = f"?go={urllib.parse.quote(link['slug'])}&src={urllib.parse.quote(source)}"
-        image = artwork_data_uri(int(link["playlist_id"]))
-        if image:
-            left, right = st.columns([1, 5], vertical_alignment="center")
-            with left:
-                st.image(image, width=56)
-            with right:
-                st.link_button(link["name"], href, use_container_width=True)
-                st.caption(link["description"])
-        else:
-            st.link_button(link["name"], href, use_container_width=True)
-            st.caption(link["description"])
-    st.markdown('<div class="hc-foot">Curated by Hideout City</div></div>', unsafe_allow_html=True)
 
 
 def render_bio_links_admin() -> None:
